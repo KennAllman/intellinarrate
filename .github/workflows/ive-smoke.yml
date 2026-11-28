@@ -1,0 +1,19 @@
+name: IVE smoke tests
+on:
+  push:
+    branches: [main, ive-independent-engine]
+    paths: ['ive/**', 'docs/ive-voice.js', 'docs/index.html', 'docs/sw.js', '.github/workflows/ive-smoke.yml']
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'fastapi>=0.115,<1' 'pydantic>=2,<3' 'numpy>=1.26,<3' 'soundfile>=0.13,<1'
+      - run: python -m compileall -q ive
+      - run: cd ive && python -m unittest test_server.py
+      - run: node --input-type=module --check < docs/ive-voice.js
+      - run: node --check docs/sw.js
