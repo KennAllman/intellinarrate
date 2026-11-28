@@ -38,16 +38,17 @@ class Narration(BaseModel):
     emphasis: str = Field(default="", max_length=240)
 
 def authorize(request: Request):
-    if TOKEN:
-        if not hmac.compare_digest(request.headers.get("authorization", "").encode(), ("Bearer " + TOKEN).encode()):
-            raise HTTPException(401, "Voice server access token required.")
-    else:
-        host = request.url.hostname
-        if host not in {"localhost", "127.0.0.1", "::1"} or request.client is None or request.client.host not in {"127.0.0.1", "::1"}:
-            raise HTTPException(403, "Private voice server: configure an access token for remote use.")
-        origin = request.headers.get("origin")
-        if origin and origin != str(request.base_url).rstrip("/"):
-            raise HTTPException(403, "Cross-origin access requires an access token.")
+    origin = request.headers.get("origin")
+    local = (request.url.hostname in {"localhost", "127.0.0.1", "::1"}
+             and request.client is not None
+             and request.client.host in {"127.0.0.1", "::1"}
+             and (not origin or origin == str(request.base_url).rstrip("/")))
+    if local:
+        return
+    if not TOKEN:
+        raise HTTPException(403, "Private voice server: configure an access token for remote use.")
+    if not hmac.compare_digest(request.headers.get("authorization", "").encode(), ("Bearer " + TOKEN).encode()):
+        raise HTTPException(401, "Voice server access token required.")
 
 def instructions(p: Narration) -> str:
     style = {"natural":"warm, intelligent audiobook narration", "academic":"engaging and precise academic narration", "story":"intimate, expressive storytelling", "calm":"gentle, reflective narration", "documentary":"articulate documentary narration"}[p.style]
