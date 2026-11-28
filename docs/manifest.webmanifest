@@ -1,0 +1,18 @@
+{
+  "name": "IntelliNarrate",
+  "short_name": "IntelliNarrate",
+  "description": "Private neural narration and document study studio",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0d17",
+  "theme_color": "#141a29",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
