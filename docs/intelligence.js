@@ -2,7 +2,7 @@ import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transfo
 env.allowLocalModels=false;
 env.backends.onnx.wasm.numThreads=1;
 let engine, selected;
-const models={balanced:'onnx-community/Qwen2.5-0.5B-Instruct',compact:'HuggingFaceTB/SmolLM2-360M-Instruct'};
+const models={balanced:'onnx-community/Qwen2.5-0.5B-Instruct',compact:'onnx-community/SmolLM2-360M-Instruct-ONNX',deep:'onnx-community/Qwen2.5-1.5B-Instruct'};
 async function ready(choice){
  choice=models[choice]?choice:'balanced';
  if(engine&&selected===choice)return engine;
