@@ -9,6 +9,6 @@ export const cloudConfig = {
  messagingSenderId: "838546492397",
  appId: "1:838546492397:web:6d0a1bccfa86ca7fc435e4"
  },
- appCheckSiteKey: null,
- appCheckProvider: null
+ appCheckSiteKey: "6LcWOTcuAAAAAHXPUQc1tW5XYPkkJG7ahYITrvNx",
+ appCheckProvider: "enterprise"
 };
