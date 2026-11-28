@@ -43,3 +43,18 @@ cd ive
 python -m unittest test_server.py
 ```
 The test substitutes a deterministic fake model to verify WAV generation, cache reuse, distinct speaker cache keys, and instruction isolation. It does not establish natural voice quality or GPU throughput. Run actual Preview voice and a long document on the target host to validate those separately.
+
+## Repeatable startup and real-model verification
+Windows: the launcher installs dependencies only on first run or when requirements change. Use the benchmark mode to generate four actual WAV samples (including academic citations) and a JSON report of synthesis speed and cache latency:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\ive\start-windows.ps1 -Benchmark
+```
+
+To start with a private remote-access token stored in your Windows user profile using Windows DPAPI encryption:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\ive\start-windows.ps1 -Remote
+```
+
+This does not expose the server to the public internet. Set up an authenticated private HTTPS proxy separately; keep your token private. For regression tests, install httpx and run `python -m unittest test_server.py test_reliability.py` from the ive directory, and run `node docs/test-ive-transport.mjs` from the repository root. The full-document regression test processes and replays 446 synthetic passages using a fake speech model; it does not measure real speech synthesis quality or GPU performance.
