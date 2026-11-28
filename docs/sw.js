@@ -1,5 +1,5 @@
 // Always retrieve the current listening interface from the original site URL.
-const CACHE='intellinarrate-shell-14.0';
+const CACHE='intellinarrate-shell-14.1';
 const ROOT=new URL('./',self.registration.scope).href;
 const INDEX=new URL('index.html',ROOT).href;
 const ASSETS=['intelligence.js?v=9','cloud-voice.js?v=12.3','ive-voice.js?v=1','browser-voice.js?v=1','browser-voice-worker.js?v=1','cloud-config.js','voice-worker.js?v=115','manifest.webmanifest','icon.svg'].map(p=>new URL(p,ROOT).href);
