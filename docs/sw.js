@@ -1,4 +1,4 @@
-const CACHE='intellinarrate-shell-101';
+const CACHE='intellinarrate-shell-102';
 const SHELL=['./','./index.html','./intelligence.js?v=9','./voice-worker.js?v=101','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('intellinarrate-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
