@@ -13,7 +13,8 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, Literal
+from pydantic import BaseModel, Field
+from typing import Literal
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
