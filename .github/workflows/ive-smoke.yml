@@ -17,3 +17,4 @@ jobs:
       - run: cd ive && python -m unittest test_server.py test_reliability.py
       - run: node --input-type=module --check < docs/ive-voice.js
       - run: node --check docs/sw.js
+      - run: node docs/test-ive-transport.mjs
